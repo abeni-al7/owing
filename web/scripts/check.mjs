@@ -67,6 +67,7 @@ await p.waitForFunction(() => /Year!B3/.test(document.querySelector('.why h1')?.
 ok(true, 'and explains the cell on Enter')
 
 await p.getByRole('tab', { name: 'The sheets' }).click()
+await p.locator('.about p').waitFor()
 ok(/Year!B3/.test(await p.locator('.about').innerText()), 'the sheets are where they were left')
 await p.getByRole('tab', { name: 'Why it changed' }).click()
 await p.getByRole('button', { name: 'Swap the two' }).click()

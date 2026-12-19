@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T14:36:25Z",
+  "title": "Design System: Owing",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#1f1a4d",
+        "tonalRamp": [
+          "oklch(15% 0.032 282)",
+          "oklch(27% 0.050 282)",
+          "oklch(38% 0.068 282)",
+          "oklch(50% 0.082 282)",
+          "oklch(61% 0.091 282)",
+          "oklch(73% 0.082 282)",
+          "oklch(84% 0.054 282)",
+          "oklch(95% 0.023 282)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(73% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Blue Ink",
+        "canonical": "#45aef5",
+        "tonalRamp": [
+          "oklch(15% 0.049 242)",
+          "oklch(27% 0.077 242)",
+          "oklch(38% 0.106 242)",
+          "oklch(50% 0.127 242)",
+          "oklch(61% 0.141 242)",
+          "oklch(73% 0.127 242)",
+          "oklch(84% 0.084 242)",
+          "oklch(95% 0.035 242)"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Red Ink",
+        "canonical": "#ff6672",
+        "tonalRamp": [
+          "oklch(15% 0.065 19)",
+          "oklch(27% 0.102 19)",
+          "oklch(38% 0.140 19)",
+          "oklch(50% 0.168 19)",
+          "oklch(61% 0.186 19)",
+          "oklch(73% 0.168 19)",
+          "oklch(84% 0.112 19)",
+          "oklch(95% 0.047 19)"
+        ]
+      },
+      "yellow": {
+        "role": "tertiary",
+        "displayName": "Marker Yellow",
+        "canonical": "#ffd630",
+        "tonalRamp": [
+          "oklch(15% 0.060 94)",
+          "oklch(27% 0.094 94)",
+          "oklch(38% 0.128 94)",
+          "oklch(50% 0.154 94)",
+          "oklch(61% 0.171 94)",
+          "oklch(73% 0.154 94)",
+          "oklch(84% 0.103 94)",
+          "oklch(95% 0.043 94)"
+        ]
+      },
+      "blue-text": {
+        "role": "secondary",
+        "displayName": "Blue For Text",
+        "canonical": "#0d5c9c",
+        "tonalRamp": [
+          "oklch(15% 0.044 250)",
+          "oklch(27% 0.069 250)",
+          "oklch(38% 0.094 250)",
+          "oklch(50% 0.112 250)",
+          "oklch(61% 0.125 250)",
+          "oklch(73% 0.112 250)",
+          "oklch(84% 0.075 250)",
+          "oklch(95% 0.031 250)"
+        ]
+      },
+      "red-text": {
+        "role": "secondary",
+        "displayName": "Red For Text",
+        "canonical": "#b01f36",
+        "tonalRamp": [
+          "oklch(15% 0.062 19)",
+          "oklch(27% 0.098 19)",
+          "oklch(38% 0.134 19)",
+          "oklch(50% 0.160 19)",
+          "oklch(61% 0.178 19)",
+          "oklch(73% 0.160 19)",
+          "oklch(84% 0.107 19)",
+          "oklch(95% 0.045 19)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#565179",
+        "tonalRamp": [
+          "oklch(15% 0.023 289)",
+          "oklch(27% 0.036 289)",
+          "oklch(38% 0.048 289)",
+          "oklch(50% 0.058 289)",
+          "oklch(61% 0.065 289)",
+          "oklch(73% 0.058 289)",
+          "oklch(84% 0.039 289)",
+          "oklch(95% 0.016 289)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#cfcde0",
+        "tonalRamp": [
+          "oklch(15% 0.009 291)",
+          "oklch(27% 0.014 291)",
+          "oklch(38% 0.020 291)",
+          "oklch(50% 0.024 291)",
+          "oklch(61% 0.026 291)",
+          "oklch(73% 0.024 291)",
+          "oklch(84% 0.016 291)",
+          "oklch(95% 0.007 291)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint",
+        "canonical": "#f3f3fa",
+        "tonalRamp": [
+          "oklch(15% 0.003 286)",
+          "oklch(27% 0.005 286)",
+          "oklch(38% 0.007 286)",
+          "oklch(50% 0.008 286)",
+          "oklch(61% 0.009 286)",
+          "oklch(73% 0.008 286)",
+          "oklch(84% 0.006 286)",
+          "oklch(95% 0.002 286)"
+        ]
+      },
+      "ink-lifted": {
+        "role": "neutral",
+        "displayName": "Lifted Ink",
+        "canonical": "#37307a",
+        "tonalRamp": [
+          "oklch(15% 0.043 283)",
+          "oklch(27% 0.067 283)",
+          "oklch(38% 0.091 283)",
+          "oklch(50% 0.109 283)",
+          "oklch(61% 0.121 283)",
+          "oklch(73% 0.109 283)",
+          "oklch(84% 0.073 283)",
+          "oklch(95% 0.030 283)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft On Ink",
+        "canonical": "#c9c5ee",
+        "tonalRamp": [
+          "oklch(15% 0.020 290)",
+          "oklch(27% 0.031 290)",
+          "oklch(38% 0.043 290)",
+          "oklch(50% 0.051 290)",
+          "oklch(61% 0.057 290)",
+          "oklch(73% 0.051 290)",
+          "oklch(84% 0.034 290)",
+          "oklch(95% 0.014 290)"
+        ]
+      },
+      "blue-pale": {
+        "role": "neutral",
+        "displayName": "Pale Blue",
+        "canonical": "#c7e6fc",
+        "tonalRamp": [
+          "oklch(15% 0.016 239)",
+          "oklch(27% 0.024 239)",
+          "oklch(38% 0.033 239)",
+          "oklch(50% 0.040 239)",
+          "oklch(61% 0.044 239)",
+          "oklch(73% 0.040 239)",
+          "oklch(84% 0.027 239)",
+          "oklch(95% 0.011 239)"
+        ]
+      },
+      "red-pale": {
+        "role": "neutral",
+        "displayName": "Pale Red",
+        "canonical": "#ffd1d5",
+        "tonalRamp": [
+          "oklch(15% 0.018 12)",
+          "oklch(27% 0.029 12)",
+          "oklch(38% 0.039 12)",
+          "oklch(50% 0.047 12)",
+          "oklch(61% 0.052 12)",
+          "oklch(73% 0.047 12)",
+          "oklch(84% 0.031 12)",
+          "oklch(95% 0.013 12)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The question on the first page."
+      },
+      "result": {
+        "displayName": "Result",
+        "purpose": "The old value, the new value and the difference."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The name of the chosen number."
+      },
+      "sheet-title": {
+        "displayName": "Sheet title",
+        "purpose": "The titles of the two sheets on the first page."
+      },
+      "name": {
+        "displayName": "Name",
+        "purpose": "The wordmark."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Headings of the rail and the examples, and the names of the examples."
+      },
+      "amount": {
+        "displayName": "Amount",
+        "purpose": "The first column of the causes."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The sentences under the question."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, names of causes and values."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, tabs, file names and names of results."
+      },
+      "place": {
+        "displayName": "Place",
+        "purpose": "Where an edit stands in the workbook."
+      },
+      "aside": {
+        "displayName": "Aside",
+        "purpose": "The second line of a result, and the values along a path."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "lay-blue",
+        "value": "clip-path 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Blue is laid from the left when a number is chosen. None when less motion is asked for."
+      },
+      {
+        "name": "lay-red",
+        "value": "clip-path 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.28s",
+        "purpose": "Red follows from the right. None when less motion is asked for."
+      },
+      {
+        "name": "point-out",
+        "value": "opacity 0.15s",
+        "purpose": "The other parts of the strip step back to 35 percent."
+      },
+      {
+        "name": "waiting",
+        "value": "transform 1.4s ease-in-out infinite alternate",
+        "purpose": "Two small sheets slide over each other while files are calculated."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "page-scrolls",
+        "value": "900px"
+      },
+      {
+        "name": "one-column",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "The main step of a place.",
+      "html": "<button class=\"ds-solid\">Copy as text</button>",
+      "css": ".ds-solid { font-family: 'Anek Latin Variable', sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.45; min-height: 2.75rem; padding: 0.625rem 1.125rem; border: 0; border-radius: 0; background: var(--ink); color: var(--paper); cursor: pointer; } .ds-solid:hover { background: #37307a; } .ds-solid:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--paper); }"
+    },
+    {
+      "name": "Plain Button",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "Everything of second rank.",
+      "html": "<button class=\"ds-plain\">Open other files</button>",
+      "css": ".ds-plain { font-family: 'Anek Latin Variable', sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.45; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 0; border-radius: 0; background: none; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; cursor: pointer; } .ds-plain:hover { background: var(--yellow); } .ds-plain:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--paper); }"
+    },
+    {
+      "name": "Example Button",
+      "kind": "button",
+      "description": "The name of an example on a thick blue line.",
+      "html": "<button class=\"ds-example\">A year in a café</button>",
+      "css": ".ds-example { font-family: 'Anek Latin Variable', sans-serif; font-size: 1.25rem; font-weight: 650; font-stretch: 85%; line-height: 1.45; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 4px; text-underline-offset: 0.3em; cursor: pointer; } .ds-example:hover { text-decoration-color: var(--red); } .ds-example:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--paper); }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Finds a result by name or cell. It stands on ink.",
+      "html": "<div class=\"ds-search\"><input type=\"search\" placeholder=\"Find by name or cell\" aria-label=\"Find a result by name or cell\"></div>",
+      "css": ".ds-search { background: var(--ink); padding: 1.25rem; } .ds-search input { font-family: 'Anek Latin Variable', sans-serif; box-sizing: border-box; width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 0; border-radius: 0; background: var(--paper); color: var(--ink); font-size: 1rem; font-weight: 450; } .ds-search input::placeholder { color: var(--soft); opacity: 1; } .ds-search input:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }"
+    },
+    {
+      "name": "Rail Of Results",
+      "kind": "nav",
+      "refersTo": "rail",
+      "description": "The results that changed, the chosen one in yellow.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Results\"><button aria-current=\"true\"><b>Left over, Year</b><b class=\"ds-by\">−16,077</b><span>N14</span><span class=\"ds-by\">63,966 to 47,889</span></button><button><b>Costs, Year</b><b class=\"ds-by\">+2,367</b><span>N13</span><span class=\"ds-by\">265,987 to 268,354</span></button></nav>",
+      "css": ".ds-rail { font-family: 'Anek Latin Variable', sans-serif; max-width: 21rem; background: var(--ink); color: var(--paper); line-height: 1.45; } .ds-rail button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.75rem; width: 100%; padding: 0.5rem 1.25rem; border: 0; background: none; color: inherit; font: inherit; text-align: start; font-variant-numeric: tabular-nums; cursor: pointer; } .ds-rail b { font-weight: 600; } .ds-rail b.ds-by { font-stretch: 85%; } .ds-rail span { font-size: 0.875rem; font-stretch: 90%; color: #c9c5ee; } .ds-rail .ds-by { text-align: end; } .ds-rail button:hover { background: #37307a; } .ds-rail button[aria-current] { background: var(--yellow); color: var(--ink); } .ds-rail button[aria-current] span { color: var(--ink); } .ds-rail button:not([aria-current]):focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }"
+    },
+    {
+      "name": "View Tabs",
+      "kind": "nav",
+      "refersTo": "view-tab",
+      "description": "Switches between the answer and the sheets.",
+      "html": "<div class=\"ds-views\" role=\"tablist\" aria-label=\"View\"><button role=\"tab\" aria-selected=\"true\">Why it changed</button><button role=\"tab\" aria-selected=\"false\">The sheets</button></div>",
+      "css": ".ds-views { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--line); } .ds-views button { font-family: 'Anek Latin Variable', sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.45; min-height: 2.75rem; padding: 0.625rem 0.75rem; margin-bottom: -1px; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--soft); cursor: pointer; } .ds-views button:hover { color: var(--ink); background: var(--tint); } .ds-views button[aria-selected='true'] { color: var(--ink); border-color: var(--ink); } .ds-views button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--paper); }"
+    },
+    {
+      "name": "Sheet Tabs",
+      "kind": "chip",
+      "refersTo": "sheet-tab",
+      "description": "One for each sheet, with its number of edits on yellow.",
+      "html": "<div class=\"ds-tabs\" role=\"group\" aria-label=\"Sheet\"><button aria-pressed=\"true\">Year<small>1</small></button><button aria-pressed=\"false\">Plan<small>5</small></button></div>",
+      "css": ".ds-tabs { display: flex; gap: 0.25rem; } .ds-tabs button { font-family: 'Anek Latin Variable', sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.45; min-height: 2.75rem; padding: 0.375rem 0.75rem; border: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); cursor: pointer; } .ds-tabs button:hover { background: var(--tint); } .ds-tabs button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); } .ds-tabs small { margin-inline-start: 0.5rem; padding: 0 0.375rem; font-size: 0.875rem; background: var(--yellow); color: var(--ink); } .ds-tabs button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--paper); }"
+    },
+    {
+      "name": "Strip",
+      "kind": "custom",
+      "description": "The difference in two inks. Where they overlap, they cancel out.",
+      "html": "<figure class=\"ds-strip\"><div class=\"ds-inks\"><i class=\"ds-up\"></i><i class=\"ds-down\"></i><i class=\"ds-down ds-last\"></i><span class=\"ds-high\"><b>+20,207</b>Price of a cup</span><span class=\"ds-low\"><b>−22,596</b>Cups a day</span><u style=\"left:0\"></u><u style=\"left:44%\"></u></div><figcaption>Blue raises the number, red lowers it. Where they are printed over each other, they cancel out.</figcaption></figure>",
+      "css": ".ds-strip { font-family: 'Anek Latin Variable', sans-serif; margin: 1.625rem 0 0; color: var(--ink); } .ds-inks { position: relative; height: 8.25rem; isolation: isolate; background: var(--paper); } .ds-inks i { position: absolute; height: 5.5rem; mix-blend-mode: multiply; } .ds-up { top: 0; left: 44%; right: 0; background: var(--blue); } .ds-down { bottom: 0; left: 37.7%; right: 0; background: var(--red); } .ds-inks .ds-last { left: 0; right: calc(62.3% + 2px); } .ds-inks span { position: absolute; left: 44%; display: grid; align-content: center; height: 2.75rem; padding: 0.25rem 0.5rem; box-sizing: border-box; font-size: 0.875rem; line-height: 1.2; } .ds-inks b { font-weight: 700; font-variant-numeric: tabular-nums; } .ds-high { top: 0; } .ds-low { bottom: 0; } .ds-inks u { position: absolute; inset-block: -1.625rem; width: 2px; background: var(--ink); } .ds-strip figcaption { margin-top: 1.875rem; color: var(--soft); line-height: 1.45; }"
+    },
+    {
+      "name": "Row Of The Causes",
+      "kind": "custom",
+      "description": "An amount, what it is owing to, and where that stands.",
+      "html": "<table class=\"ds-causes\"><tbody><tr><td class=\"ds-amount ds-minus\">−22,596</td><th scope=\"row\">Cups a day</th><td class=\"ds-where\">Typed value, <button>Plan!B2</button></td></tr><tr><td class=\"ds-amount ds-plus\">+16,891</td><th scope=\"row\">Price of a cup</th><td class=\"ds-where\">Typed value, <button>Plan!B3</button></td></tr></tbody></table>",
+      "css": ".ds-causes { font-family: 'Anek Latin Variable', sans-serif; width: 100%; border-collapse: collapse; color: var(--ink); line-height: 1.45; border-top: 2px solid var(--ink); } .ds-causes :is(td, th) { padding: 0.375rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: baseline; text-align: start; font-weight: 600; } .ds-causes tr:hover { background: var(--tint); } .ds-causes .ds-amount { width: 1%; white-space: nowrap; text-align: end; font-size: 1.1875rem; font-weight: 650; font-stretch: 85%; font-variant-numeric: tabular-nums; } .ds-plus { color: var(--blue-text); } .ds-minus { color: var(--red-text); } .ds-causes .ds-where { color: var(--soft); font-size: 0.9375rem; font-weight: 450; font-stretch: 92%; } .ds-where button { padding: 0.25rem 0; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; } .ds-where button:hover { background: var(--yellow); } .ds-where button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--paper); }"
+    },
+    {
+      "name": "Error",
+      "kind": "custom",
+      "refersTo": "error",
+      "description": "Says what is wrong and what can be done.",
+      "html": "<p class=\"ds-error\" role=\"alert\">plan.csv is no .xlsx or .xlsm file. Save it as .xlsx first.</p>",
+      "css": ".ds-error { font-family: 'Anek Latin Variable', sans-serif; margin: 0; padding: 0.75rem 1rem; font-size: 1rem; font-weight: 550; line-height: 1.45; background: var(--red); color: var(--ink); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Two inks on one strip",
+    "overview": "Owing looks like the annual reports that Swiss chemical firms printed in the 1960s: white coated paper, a few transparent inks, flat shapes laid over each other and dense narrow figures. A third colour appears where two inks meet, and nobody had to mix it.\n\nHere the overprint is the arithmetic. What raises a number is printed in blue from its old value to the right. What lowers it is printed in red and runs back from there. Where both lie over each other they cancel out, and the clean colour that is left is the difference. The two sheets on the first page overlap in the same way, so the idea is there before the first file is opened.\n\nAround the strip it is a working tool. The results stand in a dark rail, the answer stands beside them on white, and the causes follow as a plain table whose amounts add up. Controls are standard ones, square and worded. Colour is kept for what changed.",
+    "keyCharacteristics": [
+      "White paper, one dark ink, and three clear colours with a job each.",
+      "A strip whose overlaps are sums that cancel out.",
+      "One type family over its widths: narrow for figures and headings, normal for reading.",
+      "Signed, tabular amounts in aligned columns.",
+      "A dark rail of results with the chosen one in yellow.",
+      "Thin lines, square corners and no shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Overprint Rule",
+        "body": "Blue and red are multiplied where they overlap, and the dark colour between them is never set by hand. An overlap in the strip means that the two amounts cancel out.",
+        "section": "colors"
+      },
+      {
+        "name": "The Areas And Letters Rule",
+        "body": "The bright blue and red are areas, never letters: on white they reach 2.4 and 2.8 to 1. Letters on white take the text versions, which reach 6.9 and 6.8. Text on a bright area is ink, with at least 5.6 to 1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sign Comes First Rule",
+        "body": "Every amount carries its plus or minus. Edited, added and taken out cells are told in words in the key and for screen readers, edited ones are bolder as well, and taken out ones are struck through. Colour repeats what is already said.",
+        "section": "colors"
+      },
+      {
+        "name": "The Yellow Marks Rule",
+        "body": "Yellow says \"this one\": chosen, edited, or under the pointer. It never stands for more or less.",
+        "section": "colors"
+      },
+      {
+        "name": "The Narrow Figures Rule",
+        "body": "Figures that are compared are tabular. Amounts and results are narrow as well, and amounts stand flush right in their column.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet To Rule",
+        "body": "Between an old and a new value stands the word \"to\", lighter and in soft ink. No arrow takes its place.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lower Case Name Rule",
+        "body": "Only the wordmark is in lower case. Everything else is in sentence case, and Owing has its capital within a sentence.",
+        "section": "typography"
+      },
+      {
+        "name": "The Constant Order Rule",
+        "body": "When another result is chosen, the parts keep their order and their place. Only the values change.",
+        "section": "layout"
+      },
+      {
+        "name": "The Transparent Ink Rule",
+        "body": "Transparency always belongs to ink. Colours multiply or step back, as the other parts of the strip do at 35 percent when one is pointed at. Panels and bars are solid. The one exception is an answer that is being replaced, which fades to 55 percent until the next one is there.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do let blue and red multiply where they overlap, and keep words out of the overlap.",
+      "Do use blue for what raises a number and red for what lowers it, and write the sign as well.",
+      "Do take `blue-text` and `red-text` for letters, and ink for words on a coloured area.",
+      "Do set figures that are compared in tabular, narrow type, flush right in a column.",
+      "Do keep a removed row visible and struck through.",
+      "Do say in words what a colour or mark means, in a caption or a key beside it.",
+      "Do keep fields, tabs and buttons that stand by themselves at least 2.75rem high.",
+      "Do choose a focus outline that contrasts with what it lies on: ink on paper, yellow on ink.",
+      "Do keep movement to the strip and to waiting, and lay the strip without motion for people who ask for less."
+    ],
+    "donts": [
+      "Don't pick a colour for an overlap by hand, or let inks overlap where nothing cancels out or is compared.",
+      "Don't use yellow for an amount, a rise or a fall.",
+      "Don't set small text in the bright blue or red.",
+      "Don't round corners, add shadows or lay gradients over a colour.",
+      "Don't add a second typeface, or set labels in capitals.",
+      "Don't replace a worded control with an icon, or the word \"to\" with an arrow.",
+      "Don't hide a part that cannot be known. It gets its own row and its own place in the strip."
+    ]
+  }
+}

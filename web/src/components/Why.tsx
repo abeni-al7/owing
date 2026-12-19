@@ -36,7 +36,7 @@ export function WhyView({ why, summary, busy, land, work, onPlace }: { why: Why;
   return (
     <article className="why" aria-busy={busy}>
       <h1 ref={head} tabIndex={-1}>
-        <span className="title">{why.cell.label}</span>
+        <span>{why.cell.label}</span>
         <span className="cell">{why.cell.sheet}!{why.cell.at}</span>
       </h1>
       <div className="actions">
