@@ -2,7 +2,7 @@
 
 import { Engine } from './engine.ts'
 import { differs, number, type Merged, type Side, type Spot } from './merge.ts'
-import { alike, isTable, type Value } from './values.ts'
+import { alike, isTable, Wrong, type Value } from './values.ts'
 
 export interface Doubt {
   spot: Spot
@@ -20,7 +20,7 @@ export interface Doubt {
 export function check(book: Merged): { engine: Engine; doubts: Doubt[]; formulas: number } {
   const engine = new Engine(book)
   const doubts: Doubt[] = []
-  let formulas = 0
+  const formulas = new Set<Spot>()
   const bad = new Map<Spot, Doubt>()
   for (const side of ['old', 'now'] as Side[]) {
     engine.saved = side
@@ -29,14 +29,18 @@ export function check(book: Merged): { engine: Engine; doubts: Doubt[]; formulas
       for (const s of l.spots.values()) {
         const c = s[side]
         if (!c || (!c.f && !c.opaque)) continue
-        formulas++
+        formulas.add(s)
         if (c.opaque) {
           bad.set(s, { spot: s, why: 'unknown', text: c.opaque })
           continue
         }
         if (c.v === undefined) continue
         const r = engine.calculate(c.f!, s, !!c.fills)
-        const here = isTable(r) ? r.at(0, 0) : r
+        let here = isTable(r) ? r.at(0, 0) : r
+        // LibreOffice saves TRUE as 1.
+        if (typeof here === 'boolean' && typeof c.v === 'number') here = Number(here)
+        // That it fails is the same, whatever the programs call it.
+        if (here instanceof Wrong && c.v instanceof Wrong) continue
         if (!alike(here, c.v, 1e-8)) bad.set(s, { spot: s, why: 'other', text: 'the saved value is not what the formula gives here', saved: c.v, here })
       }
   }
@@ -54,5 +58,5 @@ export function check(book: Merged): { engine: Engine; doubts: Doubt[]; formulas
     if (s.change < 0 && differs(l, s)) number(book, s)
   }
   for (const [s, d] of bad) fix(s, d)
-  return { engine: bad.size ? new Engine(book) : engine, doubts, formulas }
+  return { engine: bad.size ? new Engine(book) : engine, doubts, formulas: formulas.size }
 }

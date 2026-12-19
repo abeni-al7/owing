@@ -356,7 +356,8 @@ class Run implements Asker {
       return this.spread(args.map((a) => this.run(a)), (a) => {
         if (!d.raw) for (const v of a) if (v instanceof Wrong) return v
         try {
-          return d.f(...a)
+          const v = d.f(...a)
+          return typeof v === 'number' ? finite(v) : v
         } catch (e) {
           if (e instanceof Wrong) return e
           throw e

@@ -664,8 +664,8 @@ plain('UNIQUE', 1, 1, ([a]) => {
   return build(list.length, t.columns, (r, c) => t.at(list[r]!, c))
 }, true)
 plain('SEQUENCE', 1, 4, (a) => {
-  const [rows, columns = 1, from = 1, step = 1] = a.map((v) => num(first(v)))
-  return rows! * columns > 1e6 ? NUM : build(rows!, columns, (r, c) => from + step * (r * columns + c))
+  const [rows = 1, columns = 1, from = 1, step = 1] = a.map((v) => (first(v) === null ? undefined : num(first(v))))
+  return rows * columns > 1e6 ? NUM : build(rows, columns, (r, c) => from + step * (r * columns + c))
 })
 
 // ---- Numbers
@@ -693,8 +693,9 @@ each('POWER', 2, 2, (x, y) => power(num(x), num(y)))
 each('MOD', 2, 2, (x, y) => {
   const [a, b] = [num(x), num(y)]
   if (!b) return DIV0
-  const m = a - b * Math.floor(+(a / b).toPrecision(15))
-  return Math.abs(m) < 1e-14 * Math.abs(a) ? 0 : m
+  const m = ((a % b) + b) % b
+  // 0.3 is a multiple of 0.1, although the computer is a little off.
+  return Math.abs(m - b) < 1e-12 * Math.abs(b) || Math.abs(m) < 1e-12 * Math.abs(b) ? 0 : m
 })
 each('QUOTIENT', 2, 2, (x, y) => (num(y) ? Math.trunc(num(x) / num(y)) : DIV0))
 /** Rounds at a place left or right of the point. 1.005 counts as exactly that, although the computer holds a little less. */
@@ -796,7 +797,7 @@ each('TEXT', 2, 2, (v, code) => {
   const out = str(code) === '' ? '' : show(n, str(code))
   return out ?? new Wrong('#TEXT')
 })
-each('FIXED', 1, 3, (x, p, bare) => show(num(x), `${bool(bare) ? '0' : '#,##0'}${num(p, 2) > 0 ? `.${'0'.repeat(num(p, 2))}` : ''}`) ?? VALUE)
+each('FIXED', 1, 3, (x, p, bare) => show(num(p, 2) < 0 ? at(num(x), num(p), Math.round) : num(x), `${bool(bare) ? '0' : '#,##0'}${num(p, 2) > 0 ? `.${'0'.repeat(num(p, 2))}` : ''}`) ?? VALUE)
 each('DOLLAR', 1, 2, (x, p) => ((s) => (num(x) < 0 ? `($${s})` : `$${s}`))(Number(round(Math.abs(num(x)), num(p, 2))).toLocaleString('en', { minimumFractionDigits: num(p, 2), maximumFractionDigits: num(p, 2) })))
 
 // ---- Days
@@ -843,7 +844,11 @@ each('YEARFRAC', 2, 3, (a, b, k) => {
   let [x, y] = [Math.trunc(num(a)), Math.trunc(num(b))]
   if (x > y) [x, y] = [y, x]
   switch (num(k)) {
-    case 0: return days360(x, y, false) / 360
+    case 0: {
+      // From the end of one February to the end of another are whole years.
+      const end = (n: number) => date(n).m === 2 && date(n + 1).m === 3
+      return (days360(x, y, false) + (end(x) && end(y) ? 30 - date(y).d : 0)) / 360
+    }
     case 2: return (y - x) / 360
     case 3: return (y - x) / 365
     case 4: return days360(x, y, true) / 360
@@ -886,10 +891,10 @@ const isoWeek = (v: Value) => {
   return Math.floor((thursday - serial(date(thursday).y, 1, 1)) / 7) + 1
 }
 each('ISOWEEKNUM', 1, 1, isoWeek)
-const free = (a: Result | undefined) => new Set(a === undefined ? [] : [...values(a)].filter((v) => typeof v === 'number').map((v) => Math.trunc(v as number)))
+const free = (a: Result | undefined) => new Set(a === undefined ? [] : [...values(a)].map((v) => (v === null ? VALUE : toNumber(v))).filter((v) => typeof v === 'number').map((v) => Math.trunc(v as number)))
 const works = (n: number, off: Set<number>, weekend: boolean[]) => !weekend[(date(n).weekday + 6) % 7] && !off.has(n)
 const weekends = (v: Result | undefined): boolean[] => {
-  const x = v === undefined ? 1 : first(v)
+  const x = (v === undefined ? 1 : first(v)) ?? 1
   if (typeof x === 'string') return [...x].map((c) => c === '1')
   const n = num(x)
   const on = n <= 7 ? [(n + 4) % 7, (n + 5) % 7] : [(n - 11 + 6) % 7]

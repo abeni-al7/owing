@@ -20,10 +20,10 @@ for (const file of args.filter((a) => a !== '-v')) {
     const m = merge(a, b)
     const { doubts, formulas } = check(m)
     const ms = performance.now() - t
-    all.n += formulas / 2
+    all.n += formulas
     const other = doubts.filter((d) => d.why === 'other')
     unknown.n += doubts.length - other.length
-    same.n += formulas / 2 - doubts.length
+    same.n += formulas - doubts.length
     if (m.changes.length) console.log(`${file}: ${m.changes.length} changes between a file and itself`)
     for (const d of doubts) {
       if (d.why === 'unknown') add(unknownBy, d.text)

@@ -36,10 +36,27 @@ export interface Cause {
 const FEW = 9
 const RUNS = 6
 
+const lineOf = (c: Change): number => ('at' in c ? c.at : 'r' in c ? c.r : -1)
 export const spotOf = (b: Merged, c: Change): Spot | undefined => (c.kind === 'cell' || c.kind === 'saved' ? b.layers[c.sheet]!.spots.get(key(c.r, c.c)) : undefined)
 
 export function causes(b: Merged, ids: number[]): Cause[] {
   const out: Cause[] = []
+  const known = new Map<string, 'added' | 'removed' | undefined>()
+  /** Was the row empty before, or is it empty now? Then it counts as one that was put in or taken out. */
+  const filled = (b: Merged, sheet: number, r: number) => {
+    const name = `${sheet},${r}`
+    if (known.has(name)) return known.get(name)
+    const l = b.layers[sheet]!
+    let [old, now] = [false, false]
+    for (let c = 0; c < l.columns.n; c++) {
+      const s = l.spots.get(key(r, c))
+      old ||= s?.old !== undefined
+      now ||= s?.now !== undefined
+    }
+    const is = old === now ? undefined : old ? ('removed' as const) : ('added' as const)
+    known.set(name, is)
+    return is
+  }
   const pile = <K>(m: Map<K, number[]>, k: K, id: number) => {
     const l = m.get(k)
     if (l) l.push(id)
@@ -55,7 +72,9 @@ export function causes(b: Merged, ids: number[]): Cause[] {
     else {
       const s = spotOf(b, c)!
       const [a, z] = [s.old, s.now]
-      if (c.kind === 'saved') pile(formulas, `saved,${c.sheet},${a?.opaque},${c.c}`, id)
+      const fresh = filled(b, c.sheet, s.r)
+      if (fresh) pile(lines, `row,${fresh},${c.sheet}`, id)
+      else if (c.kind === 'saved') pile(formulas, `saved,${c.sheet},${a?.opaque},${c.c}`, id)
       else if ((a?.f || a?.opaque) && (z?.f || z?.opaque)) pile(formulas, `formula,${c.sheet},${a.f ? relative(a.f, s) : a.text},${z.f ? relative(z.f, s) : z.text}`, id)
       else if (a?.f || a?.opaque) pile(formulas, `typed-over,${c.sheet},${a.f ? relative(a.f, s) : a.text}`, id)
       else if (z?.f || z?.opaque) pile(formulas, `now-formula,${c.sheet},${z.f ? relative(z.f, s) : z.text}`, id)
@@ -64,11 +83,12 @@ export function causes(b: Merged, ids: number[]): Cause[] {
   }
   for (const [k, list] of lines) {
     const [what, way, sheet] = k.split(',') as ['row' | 'column', 'added' | 'removed', string]
-    const at = (id: number) => (b.changes[id] as { at: number }).at
+    const at = (id: number) => lineOf(b.changes[id]!)
+    list.sort((p, q) => at(p) - at(q))
     const runs: number[][] = []
     for (const id of list) {
       const last = runs.at(-1)
-      if (last && at(id) === at(last.at(-1)!) + 1) last.push(id)
+      if (last && at(id) - at(last.at(-1)!) <= 1) last.push(id)
       else runs.push([id])
     }
     for (const r of runs.length <= RUNS ? runs : [list]) out.push({ kind: way, changes: r, sheet: +sheet, lines: what })

@@ -428,10 +428,10 @@ export interface Result {
   now: Value
   /** Does no other cell read it? */
   end: boolean
-  /** How many cells it depends on directly. */
-  reads: number
+  /** How many steps of calculation lie behind it. */
+  depth: number
 }
-/** The calculated numbers that are others now, the ones that nothing else reads first. */
+/** The calculated numbers that are others now: first those that nothing else reads, with the longest calculation in front. */
 export function results(x: Explainer): Result[] {
   const read = new Set<Spot>()
   const out: Result[] = []
@@ -439,10 +439,18 @@ export function results(x: Explainer): Result[] {
   for (const l of x.book.layers) for (const s of l.spots.values()) if (s.old?.f || s.now?.f || s.old?.opaque || s.now?.opaque) formulas.push(s)
   for (const s of formulas) for (const d of x.reads(s)) for (const y of isSpot(d) ? [d] : d.spots) read.add(y)
   const { engine } = x
+  const order = ordered(x, formulas)
+  const depth = new Map<Spot | Range, number>()
+  const deep = (d: Spot | Range): number => {
+    let n = depth.get(d)
+    if (n === undefined) depth.set(d, (n = isSpot(d) ? 0 : d.spots.reduce((m, s) => Math.max(m, depth.get(s) ?? 0), 0)))
+    return n
+  }
+  for (const s of order) if (s.now?.f || s.old?.f) depth.set(s, 1 + x.reads(s).reduce((m, d) => Math.max(m, deep(d)), 0))
   const values = (now: boolean) => {
     engine.set(() => now)
     // In the order in which they read each other, or long chains would be too deep.
-    return new Map(ordered(x, formulas).map((s) => [s, engine.value(s)]))
+    return new Map(order.map((s) => [s, engine.value(s)]))
   }
   const [old, now] = [values(false), values(true)]
   for (const s of formulas) {
@@ -452,10 +460,9 @@ export function results(x: Explainer): Result[] {
     const number = (v: Value) => typeof v === 'number'
     if (!(number(a) && (number(b) || b instanceof Wrong)) && !(a instanceof Wrong && number(b))) continue
     if (a === b || (number(a) && number(b) && Math.abs((a as number) - (b as number)) <= 1e-9 * Math.max(Math.abs(a as number), Math.abs(b as number)))) continue
-    const reads = x.reads(s).reduce((n, d) => n + (isSpot(d) ? 1 : d.spots.length), 0)
-    out.push({ spot: s, old: a, now: b, end: !read.has(s), reads })
+    out.push({ spot: s, old: a, now: b, end: !read.has(s), depth: depth.get(s) ?? 0 })
   }
-  return out.sort((p, q) => Number(q.end) - Number(p.end))
+  return out.sort((p, q) => Number(q.end) - Number(p.end) || q.depth - p.depth)
 }
 function ordered(x: Explainer, all: Spot[]): Spot[] {
   const out: Spot[] = []
