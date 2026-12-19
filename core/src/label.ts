@@ -7,7 +7,7 @@ import { toText, Wrong, type Value } from './values.ts'
 import { key } from './workbook.ts'
 
 const of = (l: Layer, r: number, c: number): Content | undefined => ((s) => s?.now ?? s?.old)(l.spots.get(key(r, c)))
-const filled = (c: Content | undefined): c is Content => c !== undefined && c.v !== undefined && c.v !== null && c.v !== ''
+const filled = (c: Content | undefined): c is Content => c !== undefined && (c.f !== undefined || c.opaque !== undefined || (c.v !== undefined && c.v !== null && c.v !== ''))
 const isText = (c: Content) => typeof c.v === 'string' && /\p{L}/u.test(c.v)
 
 /** A value as the sheet shows it. */
