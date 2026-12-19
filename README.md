@@ -20,7 +20,7 @@ Owing says:
 −10,454  Pia: row added (Staff, row 4)
  +3,316  Coffee, Aug 2025: =I3*Plan!$B$3 to 24,000 (Year!I4)
  −3,000  Rent a month: 2,900 to 3,150 (Plan!B9)
-   −233  Interest a year: 5.4% to 6.1% (Plan!B13)
+   −234  Interest a year: 5.4% to 6.1% (Plan!B13)
 −16,077  in all
 ```
 

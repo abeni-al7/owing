@@ -24,7 +24,7 @@ const number = (s) => +s.replace(/[^\d.\u2212-]/g, '').replace('\u2212', '-')
 const amounts = async () => (await p.locator('.causes > tbody > tr > .amount').allInnerTexts()).map(number)
 const adds = async () => {
   const [sum, all] = [(await amounts()).reduce((a, b) => a + b, 0), number(await p.locator('.causes tfoot .amount').innerText())]
-  return Math.abs(sum - all) <= 3
+  return Math.abs(sum - all) < 0.005
 }
 const heading = () => p.locator('.why h1').innerText()
 
@@ -59,12 +59,16 @@ ok((await p.locator('.row .added').count()) === 5, 'the sheet shows the added ro
 await p.getByRole('button', { name: /^Year/ }).click()
 await p.locator('.row .edit').waitFor()
 await p.getByRole('grid').focus()
-for (const k of ['ArrowDown', 'ArrowDown', 'ArrowRight']) await p.keyboard.press(k)
+ok(/24,000, edited/.test(await p.locator('.about').innerText()) && /=I3\*Plan/.test(await p.locator('.about').innerText()), 'goes to the edit, and shows the formula that was typed over')
+for (const k of ['Home', 'ArrowRight', 'ArrowUp']) await p.keyboard.press(k)
 ok(/Year!B3 5,117 to 4,584/.test(await p.locator('.about').innerText()), 'walks through the sheet by keyboard')
 await p.keyboard.press('Enter')
 await p.waitForFunction(() => /Year!B3/.test(document.querySelector('.why h1')?.textContent ?? ''))
 ok(true, 'and explains the cell on Enter')
 
+await p.getByRole('tab', { name: 'The sheets' }).click()
+ok(/Year!B3/.test(await p.locator('.about').innerText()), 'the sheets are where they were left')
+await p.getByRole('tab', { name: 'Why it changed' }).click()
 await p.getByRole('button', { name: 'Swap the two' }).click()
 await p.waitForFunction(() => /47,889 to 63,966/.test(document.querySelector('.turn')?.textContent ?? ''))
 ok(await adds(), 'the other way round adds up as well')
@@ -88,6 +92,7 @@ ok(/no .xlsx/.test(await p.getByRole('alert').innerText()), 'refuses another kin
 await inputs.first().setInputFiles({ name: 'broken.xlsx', mimeType: 'application/zip', buffer: Buffer.from('PK broken') })
 await inputs.last().setInputFiles(here('kitchen-new.xlsx'))
 await p.locator('.error').waitFor()
+ok(/kitchen-new/.test(await p.locator('.sheet.now').innerText()), 'keeps the file that is fine')
 await p.waitForFunction(() => /broken.xlsx: This is not an Excel/.test(document.querySelector('.error')?.textContent ?? ''))
 ok(true, 'says which file cannot be read')
 

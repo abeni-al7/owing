@@ -32,6 +32,8 @@ For those that do influence each other, the amount is the mean effect over every
 
 If a mix gives an error, such as a division by zero, the effect counts for the change that mends it.
 
+The amounts are rounded together, so that the ones on the screen add up to the total on the screen. One of them may therefore be a step larger or smaller than if it were rounded alone.
+
 ## Safety
 
 There is no server. The page may load only from its own address (`web/vercel.json`). Files are untrusted: unpacked sizes are limited, cell addresses are checked, formulas are parsed and never run as code, and everything from the file is shown as text.

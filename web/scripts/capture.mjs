@@ -19,6 +19,7 @@ const open = async (w, h, o = {}) => {
   return p
 }
 const shot = async (p, name, full = false) => {
+  if (!name.startsWith('phone')) await p.mouse.move(1, 1)
   await p.waitForTimeout(1100)
   await p.screenshot({ path: `${out}${name}.png`, fullPage: full })
   wide[name] = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
@@ -33,7 +34,7 @@ await shot(d, 'desktop-start', true)
 await use(d, 'A year in a café')
 await shot(d, 'desktop-cafe')
 await d.getByRole('button', { name: /^More about Cups/ }).click()
-await d.getByLabel('Steps on the way too').check()
+await d.getByLabel(/Also show/).check()
 await shot(d, 'desktop-cafe-more')
 await d.getByRole('tab', { name: 'The sheets' }).click()
 await d.locator('.row').first().waitFor()

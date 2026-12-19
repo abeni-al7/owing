@@ -1,14 +1,18 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Band } from './Band.tsx'
+import { Doubts } from './Doubts.tsx'
 import type { Work } from '../lib/ask.ts'
-import { letter } from '../lib/words.ts'
-import type { Cause, Detail, Summary, Why } from '../lib/types.ts'
+import { letter, notes } from '../lib/words.ts'
+import type { Cause, Detail, Place, Summary, Why } from '../lib/types.ts'
 
 const KIND: Record<Cause['kind'], string> = {
   added: '', removed: '', value: 'Typed value', formula: 'Formula changed', 'typed-over': 'Typed over the formula', 'now-formula': 'Now a formula', saved: 'Formula that is not followed', name: '', others: '',
 }
 
-export function WhyView({ why, summary, busy, work }: { why: Why; summary: Summary; busy: boolean; work: Work }) {
+/** Formulas and words stand on the left, numbers on the right. */
+const side = (s: string) => (s[0] === '=' ? ' formula' : /^[\p{L}]/u.test(s) ? '' : ' number')
+
+export function WhyView({ why, summary, busy, land, work, onPlace }: { why: Why; summary: Summary; busy: boolean; land: boolean; work: Work; onPlace: (p: Place) => void }) {
   const [lit, setLit] = useState<number>()
   const [open, setOpen] = useState<number>()
   const [copied, setCopied] = useState('')
@@ -16,7 +20,9 @@ export function WhyView({ why, summary, busy, work }: { why: Why; summary: Summa
   useEffect(() => {
     // On a phone the list of results stands above, so the answer has to come into view.
     if (window.matchMedia('(max-width: 900px)').matches) head.current?.scrollIntoView({ block: 'start' })
-  }, [])
+    // Whoever comes from another view goes on reading here.
+    if (land) head.current?.focus({ preventScroll: true })
+  }, [land])
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(letter(why, summary))
@@ -29,14 +35,18 @@ export function WhyView({ why, summary, busy, work }: { why: Why; summary: Summa
   const broken = why.method === 'broken'
   return (
     <article className="why" aria-busy={busy}>
-      <h1 ref={head}>
+      <h1 ref={head} tabIndex={-1}>
         <span className="title">{why.cell.label}</span>
         <span className="cell">{why.cell.sheet}!{why.cell.at}</span>
       </h1>
+      <div className="actions">
+        <span role="status">{copied}</span>
+        <button className="solid" onClick={copy}>Copy as text</button>
+      </div>
       <p className="turn">
         {why.old || 'empty'} <i>to</i> {why.now || 'empty'}{why.by && <b className={why.by[0] === '+' ? 'up' : 'down'}>{why.by}</b>}
       </p>
-      {!broken && <Band why={why} lit={lit} onLight={setLit} />}
+      {!broken && <Band why={why} lit={lit ?? open} onLight={setLit} />}
       {broken && <p className="note">One of the two is no number, so there is no difference to split. {why.causes.length ? 'These edits decide which it is:' : ''}</p>}
       {why.causes.length > 0 && (
         <table className="causes">
@@ -45,6 +55,7 @@ export function WhyView({ why, summary, busy, work }: { why: Why; summary: Summa
             <tr>
               {!broken && <th scope="col" className="amount">Amount</th>}
               <th scope="col">Owing to</th>
+              <th scope="col">Where</th>
               <th scope="col" className="ft">Before</th>
               <th scope="col" className="ft">Now</th>
               <th scope="col"><span className="sr">More</span></th>
@@ -53,14 +64,17 @@ export function WhyView({ why, summary, busy, work }: { why: Why; summary: Summa
           <tbody>
             {why.causes.map((c) => (
               <Fragment key={c.id}>
-                <tr className={`${lit === c.id ? 'lit' : ''}${open === c.id ? ' open' : ''}`} onPointerEnter={(e) => e.pointerType === 'mouse' && setLit(c.id)} onPointerLeave={() => setLit(undefined)}>
+                <tr className={`${lit === c.id ? 'lit' : ''}${open === c.id ? ' open' : ''}`} onPointerEnter={(e) => e.pointerType === 'mouse' && setLit(c.id)} onPointerLeave={() => setLit(undefined)} onFocus={() => setLit(c.id)} onBlur={() => setLit(undefined)}>
                   {!broken && <td className={`amount ${c.amount > 0 ? 'up' : 'down'}`}>{c.text}</td>}
                   <th scope="row">
                     {c.title}
-                    <small>{[KIND[c.kind], c.place].filter(Boolean).join(', ')}</small>
                   </th>
-                  <td className={`ft${c.from[0] === '=' ? ' formula' : ''}`} data-name="Before">{c.from}</td>
-                  <td className={`ft${c.to[0] === '=' ? ' formula' : ''}`} data-name="Now">{c.to}</td>
+                  <td className="where">
+                    {KIND[c.kind] && `${KIND[c.kind]}, `}
+                    {c.spot ? <button onClick={() => onPlace(c.spot!)} title="Show it in the sheet">{c.place}</button> : c.place}
+                  </td>
+                  <td className={`ft${side(c.from)}`}>{c.from}</td>
+                  <td className={`ft${side(c.to)}`}>{c.to}</td>
                   <td className="more">
                     <button className="plain" aria-expanded={open === c.id} onClick={() => setOpen(open === c.id ? undefined : c.id)}>
                       {open === c.id ? 'Less' : 'More'}<span className="sr"> about {c.title}</span>
@@ -69,7 +83,7 @@ export function WhyView({ why, summary, busy, work }: { why: Why; summary: Summa
                 </tr>
                 {open === c.id && (
                   <tr className="inside">
-                    <td colSpan={broken ? 4 : 5}><Inside cause={c} why={why} work={work} /></td>
+                    <td colSpan={broken ? 5 : 6}><Inside cause={c} why={why} work={work} /></td>
                   </tr>
                 )}
               </Fragment>
@@ -79,20 +93,15 @@ export function WhyView({ why, summary, busy, work }: { why: Why; summary: Summa
             <tfoot>
               <tr>
                 <td className="amount">{why.by}</td>
-                <th scope="row" colSpan={4}>in all</th>
+                <th scope="row" colSpan={5}>in all</th>
               </tr>
             </tfoot>
           )}
         </table>
       )}
       {!why.causes.length && <p className="note">No edit that can be followed explains this.</p>}
-      <div className="actions">
-        <button className="solid" onClick={copy}>Copy as text</button>
-        <span role="status">{copied}</span>
-      </div>
       <section className="notes">
-        {why.method === 'exact' && <p>{why.together} of these edits act together, as a price and an amount do. What they do only in common is shared: each gets the mean of its effect over every order in which the edits could have been made.</p>}
-        {why.method === 'sampled' && <p>{why.together} of these edits act together. What they do only in common is shared, each gets the mean of its effect over the orders in which the edits could have been made. There are too many orders to try all, so some were drawn at random{why.error && `, and an amount may be off by about ${why.error}`}. The sum is exact.</p>}
+        {notes({ ...why, doubtful: 0 }).map((n) => <p key={n}>{n}</p>)}
         {why.method === 'sum' && why.causes.length > 1 && <p>These edits do not influence each other. Each amount is what the edit does by itself.</p>}
         {why.doubtful > 0 && (
           <details>
@@ -107,7 +116,7 @@ export function WhyView({ why, summary, busy, work }: { why: Why; summary: Summa
           </details>
         )}
         {why.elsewhere > 0 && <p>{why.elsewhere === 1 ? 'One other edit has' : `${why.elsewhere.toLocaleString('en')} other edits have`} nothing to do with this number.</p>}
-        <p>{summary.formulas.toLocaleString('en')} formulas were checked against the results that were saved with them. {summary.doubtful ? `${summary.doubtful.toLocaleString('en')} do not agree or cannot be followed.` : 'All agree.'}</p>
+        <Doubts summary={summary} />
       </section>
     </article>
   )

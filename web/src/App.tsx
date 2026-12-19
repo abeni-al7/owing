@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Grid } from './components/Grid.tsx'
+import { Doubts } from './components/Doubts.tsx'
+import { Grid, type Look } from './components/Grid.tsx'
 import { Rail } from './components/Rail.tsx'
 import { Start, type Pair } from './components/Start.tsx'
 import { WhyView } from './components/Why.tsx'
 import { Work } from './lib/ask.ts'
-import type { Summary, Why } from './lib/types.ts'
+import type { Place, Summary, Why } from './lib/types.ts'
 
-type State = { at: 'start'; error?: string } | { at: 'reading'; names: [string, string] } | { at: 'open'; summary: Summary; pair: Pair; run: number }
+type State = { at: 'start'; error?: string; keep?: Partial<Pair> } | { at: 'reading'; names: [string, string] } | { at: 'open'; summary: Summary; pair: Pair; run: number }
 
 export function App() {
   const work = useRef<Work>(undefined)
@@ -18,7 +19,23 @@ export function App() {
   const [trouble, setTrouble] = useState('')
   const [view, setView] = useState<'why' | 'sheets'>('why')
 
-  const choose = useCallback(async (id: string) => {
+  /** Where the sheets were left, or are to be opened. */
+  const look = useRef<Look>(undefined)
+  const [land, setLand] = useState(false)
+
+  useEffect(() => {
+    // A file that misses the fields must not make the browser leave the page.
+    const stay = (e: globalThis.DragEvent) => e.preventDefault()
+    window.addEventListener('dragover', stay)
+    window.addEventListener('drop', stay)
+    return () => {
+      window.removeEventListener('dragover', stay)
+      window.removeEventListener('drop', stay)
+    }
+  }, [])
+
+  const choose = useCallback(async (id: string, focus = false) => {
+    setLand(focus)
     setWanted(id)
     setTrouble('')
     setView('why')
@@ -34,6 +51,7 @@ export function App() {
 
   const open = useCallback(async (pair: Pair) => {
     const mine = ++run.current
+    look.current = undefined
     setWhy(undefined)
     setWanted(undefined)
     setView('why')
@@ -43,9 +61,13 @@ export function App() {
       const summary = await work.current!.ask({ ask: 'open', old: { name: pair.old.name, data: a }, now: { name: pair.now.name, data: b } }, [a, b])
       if (run.current !== mine) return
       setState({ at: 'open', summary, pair, run: mine })
-      if (summary.results[0]) await choose(summary.results[0].id)
+      if (summary.results[0]) await choose(summary.results[0].id, true)
     } catch (e) {
-      if (run.current === mine) setState({ at: 'start', error: (e as Error).message })
+      if (run.current === mine) {
+        const error = (e as Error).message
+        const fine = (f: File) => !error.startsWith(`${f.name}:`)
+        setState({ at: 'start', error, keep: { ...(fine(pair.old) ? { old: pair.old } : {}), ...(fine(pair.now) ? { now: pair.now } : {}) } })
+      }
     }
   }, [choose])
 
@@ -56,7 +78,7 @@ export function App() {
   }
   useEffect(() => void window.scrollTo(0, 0), [state.at])
 
-  if (state.at === 'start') return <Start error={state.error} onOpen={open} />
+  if (state.at === 'start') return <Start error={state.error} keep={state.keep} onOpen={open} />
   if (state.at === 'reading')
     return (
       <main className="reading" aria-live="polite">
@@ -67,6 +89,10 @@ export function App() {
       </main>
     )
   const { summary, pair } = state
+  const show = (p: Place) => {
+    look.current = { sheet: p.sheet, at: [p.r, p.c] }
+    setView('sheets')
+  }
   return (
     <div className="app">
       <header className="top">
@@ -75,7 +101,7 @@ export function App() {
         <button className="plain" onClick={() => open({ old: pair.now, now: pair.old })}>Swap the two</button>
         <button className="plain" onClick={back}>Open other files</button>
       </header>
-      <Rail summary={summary} chosen={wanted} onChoose={choose} />
+      <Rail summary={summary} chosen={wanted} onChoose={(id) => choose(id)} />
       <main>
         <div className="views" role="tablist" aria-label="View">
           {(['why', 'sheets'] as const).map((v) => (
@@ -91,9 +117,9 @@ export function App() {
           ))}
         </div>
         <div id="view" role="tabpanel" aria-labelledby={`tab-${view}`}>
-          {view === 'sheets' ? <Grid key={state.run} summary={summary} work={work.current} onChoose={choose} />
+          {view === 'sheets' ? <Grid key={state.run} summary={summary} work={work.current} look={look} onChoose={(id) => choose(id, true)} />
           : trouble ? <p className="error" role="alert">{trouble}</p>
-          : why ? <WhyView key={`${state.run} ${why.cell.id}`} why={why} summary={summary} busy={wanted !== why.cell.id} work={work.current} />
+          : why ? <WhyView key={`${state.run} ${why.cell.id}`} why={why} summary={summary} busy={wanted !== why.cell.id} land={land} work={work.current} onPlace={show} />
           : summary.results.length ? <p className="wait" role="status">Trying every mix of the edits</p>
           : <Same summary={summary} />}
         </div>
@@ -104,10 +130,14 @@ export function App() {
 
 /** Nothing that is calculated came out differently. */
 function Same({ summary }: { summary: Summary }) {
+  const sheets = summary.sheets.flatMap((s) => (s.only ? [`The sheet ${s.name} was ${s.only === 'now' ? 'added' : 'taken out'}.`] : s.was ? [`The sheet ${s.name} was called ${s.was} before.`] : []))
+  const n = summary.edits
   return (
     <section className="same">
-      <h1>{summary.edits ? 'Every result is the same' : 'The two versions are the same'}</h1>
-      <p>{summary.edits ? `There are ${summary.edits.toLocaleString('en')} edits, but no formula gives another number because of them. The sheets show where they are.` : 'All typed values and all formulas agree. Only the looks of the sheets may differ.'}</p>
+      <h1>{n || sheets.length ? 'Every result is the same' : 'The two versions are the same'}</h1>
+      {sheets.map((s) => <p key={s}>{s}</p>)}
+      <p>{n ? `There ${n === 1 ? 'is one edit' : `are ${n.toLocaleString('en')} edits`}, but no formula gives another result because of ${n === 1 ? 'it' : 'them'}. The sheets show where.` : sheets.length ? 'Apart from that, all typed values and all formulas agree.' : 'All typed values and all formulas agree. Only the looks of the sheets may differ.'}</p>
+      <Doubts summary={summary} />
     </section>
   )
 }

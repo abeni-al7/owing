@@ -9,8 +9,8 @@ const EXAMPLES = [
 ]
 const FIT = /\.(xlsx|xlsm)$/i
 
-export function Start({ error, onOpen }: { error: string | undefined; onOpen: (p: Pair) => void }) {
-  const [files, setFiles] = useState<{ old?: File; now?: File }>({})
+export function Start({ error, keep, onOpen }: { error: string | undefined; keep: Partial<Pair> | undefined; onOpen: (p: Pair) => void }) {
+  const [files, setFiles] = useState<{ old?: File; now?: File }>(keep ?? {})
   const [note, setNote] = useState('')
   const [over, setOver] = useState<'old' | 'now'>()
   const [loading, setLoading] = useState('')
@@ -19,9 +19,10 @@ export function Start({ error, onOpen }: { error: string | undefined; onOpen: (p
     const all = [...(list ?? [])]
     const bad = all.find((f) => !FIT.test(f.name))
     if (bad) return setNote(`${bad.name} is no .xlsx or .xlsm file. Save it as .xlsx first.`)
+    if (all.length > 2) return setNote(`These are ${all.length} files. Choose the two that are to be compared.`)
     setNote('')
     // Both at once: the one that was saved first is the older one.
-    const next = all.length > 1 ? ((s) => ({ old: s[0]!, now: s[1]! }))(all.slice(0, 2).sort((a, b) => a.lastModified - b.lastModified)) : all[0] ? { ...files, [side]: all[0] } : files
+    const next = all.length > 1 ? ((s) => ({ old: s[0]!, now: s[1]! }))(all.sort((a, b) => a.lastModified - b.lastModified)) : all[0] ? { ...files, [side]: all[0] } : files
     setFiles(next)
     if (next.old && next.now) onOpen({ old: next.old, now: next.now })
   }
@@ -60,7 +61,7 @@ export function Start({ error, onOpen }: { error: string | undefined; onOpen: (p
         <Sheet side="old" title="The older version" file={files.old} over={over === 'old'} onTake={take} {...drop('old')} />
         <Sheet side="now" title="The newer version" file={files.now} over={over === 'now'} onTake={take} {...drop('now')} />
       </div>
-      <p className="small">.xlsx or .xlsm. The files are read in this page and are not sent anywhere.</p>
+      <p className="small">.xlsx or .xlsm. You can also choose or drop both at once, then the one that was saved first counts as the older version. The files are read in this page and are not sent anywhere.</p>
       {(note || error) && <p className="error" role="alert">{note || error}</p>}
       <section className="examples" aria-labelledby="examples">
         <h2 id="examples">Or look at one of these</h2>
@@ -82,8 +83,8 @@ function Sheet({ side, title, file, over, onTake, ...drop }: { side: 'old' | 'no
   return (
     <div className={`sheet ${side}${over ? ' over' : ''}`} {...drop}>
       <h2>{title}</h2>
-      <button className="solid" onClick={() => input.current!.click()}>{file ? 'Choose another file' : 'Choose a file'}</button>
-      <p>{file ? file.name : 'or drop it here'}</p>
+      <button className="solid" onClick={() => input.current!.click()}>{file ? 'Choose another file' : 'Choose a file'}<span className="sr"> for {title.toLowerCase()}</span></button>
+      {file ? <p>{file.name}</p> : <p className="drop">or drop it here</p>}
       <input ref={input} type="file" accept=".xlsx,.xlsm" multiple hidden aria-label={title} onChange={(e) => { onTake(e.target.files, side); e.target.value = '' }} />
     </div>
   )

@@ -29,6 +29,12 @@ export interface Summary {
   doubtful: number
 }
 
+/** A cell in the merged sheets. */
+export interface Place {
+  sheet: number
+  r: number
+  c: number
+}
 export interface Cause {
   id: number
   kind: 'added' | 'removed' | 'value' | 'formula' | 'typed-over' | 'now-formula' | 'saved' | 'name' | 'others'
@@ -42,6 +48,8 @@ export interface Cause {
   /** What it would do alone, if that is something else. */
   alone: string
   count: number
+  /** The first of its cells, to show it in the sheet. */
+  spot?: Place
   /** Where it goes through, from the edit to the explained number. */
   path: { name: string; old: string; now: string }[]
 }
@@ -86,6 +94,8 @@ export interface GridCell {
   /** edit: somebody changed it. follows: it is another one because of an edit. */
   mark?: 'edit' | 'follows' | 'added' | 'removed'
   old?: string
+  /** Formulas before and now, if one of them is another one. */
+  formulas?: [string, string]
   number?: boolean
   id?: string
 }
@@ -94,6 +104,7 @@ export type Ask =
   | { ask: 'open'; old: { name: string; data: ArrayBuffer }; now: { name: string; data: ArrayBuffer } }
   | { ask: 'why'; id: string }
   | { ask: 'inside'; cause: number }
+  | { ask: 'edits'; sheet: number }
   | { ask: 'window'; sheet: number; top: number; left: number; rows: number; columns: number }
-export type Answers = { open: Summary; why: Why; inside: { list: Detail[]; more: number }; window: Window }
+export type Answers = { open: Summary; why: Why; inside: { list: Detail[]; more: number }; edits: [number, number][]; window: Window }
 export type Answer = { n: number; ok: true; value: Answers[keyof Answers] } | { n: number; ok: false; why: string }
